@@ -35,7 +35,7 @@
   h2 { margin: 0 0 10px; font-size: 15px; color: var(--zlatna); text-transform: uppercase; letter-spacing: .06em; }
   ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; } b { color: #fff; }
   .mali { color: var(--sivi); font-size: 13.5px; margin: 10px 0 0; }
-  button { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--linija); background: #161512; color: var(--tekst); font: 600 15px inherit; cursor: pointer; }
+  button { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--linija); background: #161512; color: var(--tekst); font: 600 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; }
   .poruka { color: var(--zlatna); font-size: 14px; min-height: 1.5em; margin: 0; }
 </style>
 </head>
@@ -46,10 +46,10 @@
   <section id="ios"><h2>iPhone: ikonica na početni ekran</h2>
     <ol><li>Otvori ovu stranicu u <b>Safariju</b>.</li><li>Tapni <b>Podijeli</b> (kvadrat sa strelicom gore).</li>
       <li>Izaberi <b>Dodaj na početni ekran</b> (Add to Home Screen), ime ostavi <b>Woodmaster ERP</b>, tapni <b>Dodaj</b>.</li><li>Tapni dugme ispod: <b>Dodao sam ikonicu</b>.</li></ol>
-    <p class="mali">Aplikacija se otvara u Safariju, gdje si već prijavljen na claude.ai.</p></section>
+    <p class="mali">Aplikacija se otvara u Safariju (ili u Claude aplikaciji, ako je instalirana), gdje si prijavljen na claude.ai.</p></section>
   <section id="android"><h2>Android: ikonica na početni ekran</h2>
     <ol><li>Otvori ovu stranicu u <b>Chromeu</b>.</li><li>Tapni <b>⋮</b> gore desno.</li>
-      <li>Izaberi <b>Dodaj na početni ekran</b> (ili Instaliraj aplikaciju), pa <b>Dodaj</b>.</li><li>Tapni dugme ispod: <b>Dodao sam ikonicu</b>.</li></ol>
+      <li>Izaberi <b>Dodaj na početni ekran</b>, pa <b>Dodaj</b>.</li><li>Tapni dugme ispod: <b>Dodao sam ikonicu</b>.</li></ol>
     <p class="mali">Aplikacija se otvara u Chromeu, gdje si već prijavljen na claude.ai.</p></section>
   <button type="button" id="dodao">Dodao sam ikonicu: odsad otvaraj aplikaciju odmah</button>
   <p class="poruka" id="poruka" role="status" aria-live="polite"></p>
