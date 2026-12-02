@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Woodmaster ERP</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-title" content="Woodmaster ERP">
+<meta name="application-name" content="Woodmaster ERP">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<script>
+  // Pokretač aplikacije Woodmaster ERP: ikonica na početnom ekranu otvara aplikaciju (Claude Artifact, prijava na claude.ai).
+  // Ovdje nema nijednog podatka firme: samo ikonica i link. Sama aplikacija traži prijavu nalogom firme.
+  var APLIKACIJA = "https://claude.ai/artifact/JWZJhtt7tp4WZx7rgUXbMC";
+  var q = new URLSearchParams(location.search), auto = false;
+  try { auto = localStorage.getItem("wm-erp-auto") === "1"; } catch (e) {}
+  if (!q.has("ostani") && (q.get("app") === "1" || auto)) location.replace(APLIKACIJA);
+</script>
+<style>
+  :root { color-scheme: dark; --zlatna: #E3A124; --tekst: #f2efe9; --sivi: #a8a39a; --linija: #2a2823; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #000; color: var(--tekst); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    display: grid; place-items: start center; padding: max(28px, env(safe-area-inset-top)) 16px 40px; }
+  main { width: 100%; max-width: 440px; display: grid; gap: 22px; }
+  .glava { display: flex; gap: 16px; align-items: center; }
+  .glava img { width: 72px; height: 72px; border-radius: 18px; border: 1px solid var(--linija); }
+  h1 { margin: 0; font-size: 26px; letter-spacing: .01em; } .glava p { margin: 2px 0 0; color: var(--sivi); font-size: 14px; }
+  .otvori { display: flex; justify-content: center; align-items: center; gap: 10px; min-height: 56px; border-radius: 14px; background: var(--zlatna); color: #000;
+    font-weight: 800; font-size: 17px; text-decoration: none; }
+  .otvori:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  section { border: 1px solid var(--linija); border-radius: 14px; padding: 16px; background: #0c0b0a; }
+  h2 { margin: 0 0 10px; font-size: 15px; color: var(--zlatna); text-transform: uppercase; letter-spacing: .06em; }
+  ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; } b { color: #fff; }
+  .mali { color: var(--sivi); font-size: 13.5px; margin: 10px 0 0; }
+  button { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--linija); background: #161512; color: var(--tekst); font: 600 15px inherit; cursor: pointer; }
+  .poruka { color: var(--zlatna); font-size: 14px; min-height: 1.5em; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="glava"><img src="ikonica-192.png" alt="" width="72" height="72"><div><h1>Woodmaster ERP</h1><p>WOOD MASTER d.o.o. Banja Luka</p></div></div>
+  <a class="otvori" id="otvori" href="https://claude.ai/artifact/JWZJhtt7tp4WZx7rgUXbMC">Otvori aplikaciju</a>
+  <section id="ios"><h2>iPhone: ikonica na početni ekran</h2>
+    <ol><li>Otvori ovu stranicu u <b>Safariju</b>.</li><li>Tapni <b>Podijeli</b> (kvadrat sa strelicom gore).</li>
+      <li>Izaberi <b>Dodaj na početni ekran</b> (Add to Home Screen), ime ostavi <b>Woodmaster ERP</b>, tapni <b>Dodaj</b>.</li><li>Tapni dugme ispod: <b>Dodao sam ikonicu</b>.</li></ol>
+    <p class="mali">Aplikacija se otvara u Safariju, gdje si već prijavljen na claude.ai.</p></section>
+  <section id="android"><h2>Android: ikonica na početni ekran</h2>
+    <ol><li>Otvori ovu stranicu u <b>Chromeu</b>.</li><li>Tapni <b>⋮</b> gore desno.</li>
+      <li>Izaberi <b>Dodaj na početni ekran</b> (ili Instaliraj aplikaciju), pa <b>Dodaj</b>.</li><li>Tapni dugme ispod: <b>Dodao sam ikonicu</b>.</li></ol>
+    <p class="mali">Aplikacija se otvara u Chromeu, gdje si već prijavljen na claude.ai.</p></section>
+  <button type="button" id="dodao">Dodao sam ikonicu: odsad otvaraj aplikaciju odmah</button>
+  <p class="poruka" id="poruka" role="status" aria-live="polite"></p>
+  <p class="mali">Prvi put traži prijavu na claude.ai nalogom firme. Uputstvo se ponovo vidi na adresi sa <b>?ostani</b> na kraju.</p>
+</main>
+<script>
+  (function () {
+    var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua), and = /Android/.test(ua);
+    if (ios) document.getElementById("android").hidden = true; else if (and) document.getElementById("ios").hidden = true;
+    document.getElementById("dodao").addEventListener("click", function () {
+      var ok = true; try { localStorage.setItem("wm-erp-auto", "1"); } catch (e) { ok = false; }
+      document.getElementById("poruka").textContent = ok ? "Zapamćeno: ikonica odsad otvara aplikaciju odmah." : "Ovaj pregledač ne pamti izbor; ikonica će otvarati ovu stranicu, tapni Otvori aplikaciju.";
+    });
+  })();
+</script>
+</body>
+</html>
